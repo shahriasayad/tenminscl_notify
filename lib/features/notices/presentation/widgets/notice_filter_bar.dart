@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/screen_util.dart';
 import '../state/notices_ui_state.dart';
 
 class NoticeFilterBar extends StatelessWidget {
@@ -17,9 +18,9 @@ class NoticeFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.md.w,
+        vertical: AppSpacing.xs.h,
       ),
       child: Row(
         children: [
@@ -28,7 +29,7 @@ class NoticeFilterBar extends StatelessWidget {
             selected: selectedFilter == NoticeFilter.all,
             onTap: () => onFilterChanged(NoticeFilter.all),
           ),
-          const SizedBox(width: AppSpacing.xs),
+          AppSpacing.xs.hSpace,
           _FilterChipItem(
             label: 'filter_unread'.tr(),
             selected: selectedFilter == NoticeFilter.unread,
@@ -69,9 +70,9 @@ class _FilterChipItem extends StatelessWidget {
       side: BorderSide(
         color: selected ? colorScheme.primary : colorScheme.outline,
       ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xxs,
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm.w,
+        vertical: AppSpacing.xxs.h,
       ),
     );
   }

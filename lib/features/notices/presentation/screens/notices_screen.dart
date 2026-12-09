@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/localization/app_locales.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/screen_util.dart';
 import '../../domain/entities/notice.dart';
 import '../providers/notices_notifier.dart';
 import '../providers/notices_providers.dart';
@@ -44,7 +45,7 @@ class NoticesScreen extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text('notices_title'.tr()),
-            const SizedBox(width: AppSpacing.xs),
+            AppSpacing.xs.hSpace,
             UnreadCountBadge(count: unreadCount),
           ],
         ),

@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/screen_util.dart';
 import '../../domain/entities/notice.dart';
 
 class NoticeCard extends StatelessWidget {
@@ -38,7 +39,7 @@ class NoticeCard extends StatelessWidget {
           ? colorScheme.surface
           : colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd.r),
         side: BorderSide(
           color: isUnread
               ? colorScheme.primary.withValues(alpha: 0.35)
@@ -50,7 +51,7 @@ class NoticeCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: EdgeInsets.all(AppSpacing.md.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -58,7 +59,7 @@ class NoticeCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _CategoryIcon(category: notice.category, isUnread: isUnread),
-                  const SizedBox(width: AppSpacing.sm),
+                  AppSpacing.sm.hSpace,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,7 +68,7 @@ class NoticeCard extends StatelessWidget {
                           notice.localizedTitle(languageCode),
                           style: titleStyle,
                         ),
-                        const SizedBox(height: AppSpacing.xxs),
+                        AppSpacing.xxs.vSpace,
                         Text(
                           '${notice.publishedAt} · ${_localizedCategory(notice.category)}',
                           style: subtitleStyle,
@@ -75,17 +76,17 @@ class NoticeCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(width: AppSpacing.xs),
+                  AppSpacing.xs.hSpace,
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       if (isUnread) _NewBadge(),
-                      if (isUnread) const SizedBox(height: AppSpacing.xxs),
+                      if (isUnread) AppSpacing.xxs.vSpace,
                       Icon(
                         isExpanded
                             ? Icons.keyboard_arrow_up_rounded
                             : Icons.keyboard_arrow_down_rounded,
-                        size: 20,
+                        size: 20.w,
                         color: colorScheme.onSurfaceVariant,
                       ),
                     ],
@@ -98,12 +99,12 @@ class NoticeCard extends StatelessWidget {
                 alignment: Alignment.topCenter,
                 child: isExpanded
                     ? Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.sm),
+                        padding: EdgeInsets.only(top: AppSpacing.sm.h),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Divider(),
-                            const SizedBox(height: AppSpacing.sm),
+                            AppSpacing.sm.vSpace,
                             Text(
                               notice.localizedBody(languageCode),
                               style: theme.textTheme.bodyMedium?.copyWith(
@@ -150,17 +151,17 @@ class _CategoryIcon extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         Container(
-          width: 40,
-          height: 40,
+          width: 40.w,
+          height: 40.w,
           decoration: BoxDecoration(
             color: isUnread
                 ? colorScheme.primaryContainer
                 : colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusSm.r),
           ),
           child: Icon(
             iconData,
-            size: 20,
+            size: 20.w,
             color: isUnread
                 ? colorScheme.primary
                 : colorScheme.onSurfaceVariant,
@@ -168,11 +169,11 @@ class _CategoryIcon extends StatelessWidget {
         ),
         if (isUnread)
           Positioned(
-            top: -3,
-            right: -3,
+            top: -3.h,
+            right: -3.w,
             child: Container(
-              width: 10,
-              height: 10,
+              width: 10.w,
+              height: 10.w,
               decoration: BoxDecoration(
                 color: colorScheme.primary,
                 shape: BoxShape.circle,
@@ -192,13 +193,10 @@ class _NewBadge extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.xs,
-        vertical: 2,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs.w, vertical: 2.h),
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusFull.r),
       ),
       child: Text(
         'badge_new'.tr(),

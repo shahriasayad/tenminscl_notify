@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/screen_util.dart';
 
 class UnreadCountBadge extends StatelessWidget {
   const UnreadCountBadge({super.key, required this.count});
@@ -17,13 +18,13 @@ class UnreadCountBadge extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.xs,
-        vertical: AppSpacing.xxs,
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs.w,
+        vertical: AppSpacing.xxs.h,
       ),
       decoration: BoxDecoration(
         color: colorScheme.primary,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusFull.r),
       ),
       child: Text(
         '$count',

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/screen_util.dart';
 
 class NoticesLoadingSkeleton extends StatelessWidget {
   const NoticesLoadingSkeleton({super.key, this.itemCount = 5});
@@ -11,14 +12,14 @@ class NoticesLoadingSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.xs,
-        AppSpacing.md,
-        AppSpacing.lg,
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.md.w,
+        AppSpacing.xs.h,
+        AppSpacing.md.w,
+        AppSpacing.lg.h,
       ),
       itemCount: itemCount,
-      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
+      separatorBuilder: (_, _) => AppSpacing.sm.vSpace,
       itemBuilder: (context, _) => const _SkeletonCard(),
     );
   }
@@ -34,38 +35,42 @@ class _SkeletonCard extends StatelessWidget {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: EdgeInsets.all(AppSpacing.md.w),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: 40.w,
+              height: 40.w,
               decoration: BoxDecoration(
                 color: placeholderColor,
-                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusSm.r),
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
+            AppSpacing.sm.hSpace,
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    height: 14,
+                    height: 14.h,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: placeholderColor,
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusSm.r,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.xs),
+                  AppSpacing.xs.vSpace,
                   Container(
-                    height: 12,
-                    width: 140,
+                    height: 12.h,
+                    width: 140.w,
                     decoration: BoxDecoration(
                       color: placeholderColor,
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusSm.r,
+                      ),
                     ),
                   ),
                 ],

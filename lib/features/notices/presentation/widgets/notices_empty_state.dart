@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/screen_util.dart';
 
 class NoticesEmptyState extends StatelessWidget {
   const NoticesEmptyState({super.key, required this.isUnreadFilter});
@@ -21,13 +22,13 @@ class NoticesEmptyState extends StatelessWidget {
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: Center(
               child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.xl),
+                padding: EdgeInsets.all(AppSpacing.xl.w),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 72,
-                      height: 72,
+                      width: 72.w,
+                      height: 72.w,
                       decoration: BoxDecoration(
                         color: colorScheme.primaryContainer,
                         shape: BoxShape.circle,
@@ -36,11 +37,11 @@ class NoticesEmptyState extends StatelessWidget {
                         isUnreadFilter
                             ? Icons.done_all_rounded
                             : Icons.campaign_rounded,
-                        size: 36,
+                        size: 36.w,
                         color: colorScheme.primary,
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    AppSpacing.md.vSpace,
                     Text(
                       isUnreadFilter
                           ? 'unread_empty_title'.tr()
@@ -48,7 +49,7 @@ class NoticesEmptyState extends StatelessWidget {
                       style: theme.textTheme.titleMedium,
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: AppSpacing.xs),
+                    AppSpacing.xs.vSpace,
                     Text(
                       isUnreadFilter
                           ? 'unread_empty_subtitle'.tr()
