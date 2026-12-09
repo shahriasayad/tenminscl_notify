@@ -1,30 +1,73 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:tenminscl_notify/main.dart';
+import 'package:tenminscl_notify/app.dart';
+import 'package:tenminscl_notify/core/localization/app_locales.dart';
+import 'package:tenminscl_notify/core/theme/app_theme.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  const sharedPrefsChannel = MethodChannel(
+    'plugins.flutter.io/shared_preferences',
+  );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  setUpAll(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(sharedPrefsChannel, (call) async {
+          if (call.method == 'getAll') {
+            return <String, Object>{};
+          }
+          return true;
+        });
+    await EasyLocalization.ensureInitialized();
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets(
+    'App initializes with ProviderScope, GoRouter, themes, and locales',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        EasyLocalization(
+          supportedLocales: AppLocales.supportedLocales,
+          path: AppLocales.translationsPath,
+          fallbackLocale: AppLocales.fallbackLocale,
+          startLocale: AppLocales.english,
+          saveLocale: false,
+          child: const ProviderScope(child: TenMinSchoolNotifyApp()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(materialApp.theme?.brightness, Brightness.light);
+      expect(materialApp.darkTheme?.brightness, Brightness.dark);
+      expect(
+        materialApp.theme?.colorScheme.primary,
+        AppTheme.light.colorScheme.primary,
+      );
+      expect(materialApp.supportedLocales, AppLocales.supportedLocales);
+      expect(find.text('Notice 101'), findsOneWidget);
+    },
+  );
+
+  testWidgets('App renders Bangla localization when locale is bn', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      EasyLocalization(
+        supportedLocales: AppLocales.supportedLocales,
+        path: AppLocales.translationsPath,
+        fallbackLocale: AppLocales.fallbackLocale,
+        startLocale: AppLocales.bangla,
+        saveLocale: false,
+        child: const ProviderScope(child: TenMinSchoolNotifyApp()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('নোটিশ ১০১'), findsOneWidget);
   });
 }
