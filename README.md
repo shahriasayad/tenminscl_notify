@@ -1,4 +1,4 @@
-# Notice 101 (`tenminscl_notify`)
+# tenminscl_notify
 
 A single-screen, bilingual Flutter notice board application (`v1.0.0+1`) built with **Riverpod**, **GoRouter**, **Dio**, **Freezed**, and **Easy Localization**. Students can scan notices, spot unread items at a glance, expand notices in place to read their full content, mark items read/unread optimistically with rollback on failure, and switch seamlessly between English and Bangla in light or dark mode.
 
@@ -174,4 +174,6 @@ All development prompts are recorded chronologically in [docs/ai_usage_log.md](d
 | ![Notices Board](docs/screenshots/notices.jpg) | ![Loading State](docs/screenshots/loading.jpg) | ![Error State](docs/screenshots/error.jpg) |
 
 ### Screen Recording
-- [Watch Demo Video (`docs/demo.mp4`)](docs/demo.mp4)
+https://github.com/user-attachments/assets/6a61c5f7-80e5-4816-b077-c9002462b87f
+
+
