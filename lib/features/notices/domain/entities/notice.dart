@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'notice.freezed.dart';
 
-/// Domain entity representing a student notice.
 @freezed
 abstract class Notice with _$Notice {
   const Notice._();

@@ -8,8 +8,6 @@ import 'notices_ui_notifier.dart';
 
 part 'notices_providers.g.dart';
 
-/// Derives the visible notices list from the canonical [NoticesNotifier] state
-/// and the active [NoticeFilter] without triggering API requests.
 @riverpod
 AsyncValue<List<Notice>> filteredNotices(Ref ref) {
   final noticesAsync = ref.watch(noticesProvider);
@@ -23,7 +21,6 @@ AsyncValue<List<Notice>> filteredNotices(Ref ref) {
   });
 }
 
-/// Derives the unread notice count from the canonical [NoticesNotifier] state.
 @riverpod
 int unreadNoticeCount(Ref ref) {
   final notices = ref.watch(noticesProvider).value;

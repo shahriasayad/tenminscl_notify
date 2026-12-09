@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 
-/// Root application widget configuring theme, localization, and routing.
 class TenMinSchoolNotifyApp extends ConsumerWidget {
   const TenMinSchoolNotifyApp({super.key});
 

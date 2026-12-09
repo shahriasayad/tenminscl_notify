@@ -5,7 +5,6 @@ import 'notice_dto.dart';
 part 'notices_response_dto.freezed.dart';
 part 'notices_response_dto.g.dart';
 
-/// Response payload for `GET /notices` and `GET /notices?filter=unread`.
 @freezed
 abstract class NoticesResponseDto with _$NoticesResponseDto {
   const factory NoticesResponseDto({

@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-/// Centralized localization configuration for Easy Localization.
 abstract final class AppLocales {
   static const String translationsPath = 'assets/translations';
 

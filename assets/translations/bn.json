@@ -1,3 +1,24 @@
 {
-  "app_title": "নোটিশ ১০১"
+  "app_title": "নোটিশ ১০১",
+  "notices_title": "নোটিশ",
+  "mark_all_read": "সব পঠিত করুন",
+  "filter_all": "সব",
+  "filter_unread": "অপঠিত",
+  "badge_new": "নতুন",
+  "category_classes": "ক্লাস",
+  "category_exams": "পরীক্ষা",
+  "category_general": "সাধারণ",
+  "empty_title": "এখনও কোনো নোটিশ নেই",
+  "empty_subtitle": "আপনার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+  "unread_empty_title": "সব নোটিশ পড়া হয়েছে",
+  "unread_empty_subtitle": "আপনি সব নোটিশ পড়ে ফেলেছেন",
+  "error_title": "নোটিশ লোড করা যায়নি",
+  "error_subtitle": "আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+  "retry": "আবার চেষ্টা করুন",
+  "mutation_error_mark_read": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
+  "mutation_error_mark_all": "সবগুলো পঠিত করা যায়নি",
+  "mutation_error_refresh": "নোটিশ রিফ্রেশ করা যায়নি",
+  "debug_fail_next_load": "পরবর্তী লোড ব্যর্থ করুন",
+  "debug_fail_next_save": "পরবর্তী সেভ ব্যর্থ করুন",
+  "language_toggle_label": "EN"
 }

@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'notice_failure.freezed.dart';
 
-/// Domain-level failures propagated by [NoticeRepository].
 @freezed
 sealed class NoticeFailure with _$NoticeFailure implements Exception {
   const factory NoticeFailure.network({required String message}) =

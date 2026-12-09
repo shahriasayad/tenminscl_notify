@@ -10,7 +10,6 @@ import 'notice_repository_impl.dart';
 
 part 'notice_repository_provider.g.dart';
 
-/// Provides the [MockNoticeAdapter] used by the notices [Dio] client.
 @Riverpod(keepAlive: true)
 MockNoticeAdapter mockNoticeAdapter(Ref ref) {
   final adapter = MockNoticeAdapter();
@@ -18,13 +17,11 @@ MockNoticeAdapter mockNoticeAdapter(Ref ref) {
   return adapter;
 }
 
-/// Provides the [NoticeLocalStorage] implementation.
 @Riverpod(keepAlive: true)
 NoticeLocalStorage noticeLocalStorage(Ref ref) {
   return SharedPreferencesNoticeLocalStorage();
 }
 
-/// Provides the [NoticeRepository] behind the domain contract.
 @Riverpod(keepAlive: true)
 NoticeRepository noticeRepository(Ref ref) {
   final baseDio = ref.watch(dioClientProvider);

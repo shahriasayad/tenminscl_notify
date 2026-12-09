@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Centralized typography scale shared across light and dark themes.
 abstract final class AppTypography {
   static TextTheme buildTextTheme({
     required Color primaryColor,

@@ -4,8 +4,6 @@ import '../state/notices_ui_state.dart';
 
 part 'notices_ui_notifier.g.dart';
 
-/// Manages UI-only interaction state for notices (filter, expansion, refresh,
-/// and recoverable mutation errors).
 @riverpod
 class NoticesUiNotifier extends _$NoticesUiNotifier {
   @override

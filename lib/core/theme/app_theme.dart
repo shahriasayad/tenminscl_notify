@@ -4,7 +4,6 @@ import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// Centralized light and dark Material 3 theme definitions.
 abstract final class AppTheme {
   static ThemeData get light => _buildTheme(
     brightness: Brightness.light,

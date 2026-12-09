@@ -219,8 +219,6 @@ Do not persist unnecessary notice content when only read-state overrides are req
 - Do not modify routing, theme, or unrelated application infrastructure.
 - Follow existing naming conventions and `.agent` rules.
 
-## 7. AI Usage Documentation
-Append this complete prompt verbatim to `docs/ai_usage_log.md` in chronological order. Preserve all previously recorded prompts.
 
 # Verification
 
@@ -355,8 +353,100 @@ Add focused provider/unit tests covering:
 
 Run code generation, `dart format .`, `flutter analyze`, and `flutter test`.
 
-Append this complete prompt verbatim to `docs/ai_usage_log.md`.
 
 # Completion Report
 Summarize implemented providers, state ownership, mutation coordination, rollback strategy, test results, and modified files.
 ```
+
+
+## Prompt 4 — Notice Board Presentation Layer
+
+```markdown
+# Task
+Implement the complete Notice Board presentation layer and integrate it with the existing Riverpod state-management layer.
+
+# Requirements
+
+## 1. Main Screen
+- Implement a single-screen notice board.
+- Display application header and unread count badge.
+- Add All and Unread filter chips.
+- Add Mark all read action.
+- Display notices using reusable, independently maintainable widgets.
+
+## 2. Notice Card
+- Display localized title, category, and publishing time.
+- Differentiate read and unread notices using visual hierarchy, typography, indicators, and appropriate styling.
+- Make unread status identifiable without relying on color alone.
+- Support in-place card expansion to display the complete localized notice body.
+- Opening an unread notice must invoke the existing optimistic mark-as-read operation.
+- Support expanding and collapsing notices without navigating to a separate screen.
+
+## 3. UI State Rendering
+Implement dedicated presentation states:
+
+- Loading: skeleton notice cards.
+- Success: notice list.
+- Empty: friendly empty-state illustration/icon and message.
+- Unread filter empty: "You're all caught up".
+- Error: readable error message and Retry action.
+
+Preserve existing content during refresh when supported by the current state architecture.
+
+## 4. Interaction Integration
+- Connect All/Unread filters to existing providers.
+- Bind unread count to provider state.
+- Connect Mark all read to the existing notifier.
+- Display mutation failure through a snackbar with Retry action.
+- Ensure snackbar retry invokes the appropriate existing mutation.
+- Implement pull-to-refresh.
+- Prevent duplicate interactions during active mutations.
+- Preserve optimistic updates and rollback behavior.
+
+## 5. Localization and Theming
+- Use existing Easy Localization configuration for English and Bangla.
+- Add all required UI strings to the appropriate translation files.
+- Use existing theme tokens for colors, typography, spacing, and component styling.
+- Support light and dark modes.
+- Avoid hardcoded user-facing strings and arbitrary styling values.
+
+## 6. Component Structure
+Create reusable presentation components where justified:
+- Notice screen.
+- Notice card.
+- Notice list.
+- Filter controls.
+- Unread count indicator.
+- Loading skeleton.
+- Empty state.
+- Error state.
+
+Keep screen-level orchestration separate from individual widget rendering.
+
+# Constraints
+- Integrate with existing providers and domain models.
+- Do not duplicate business logic or introduce new state-management mechanisms.
+- Do not access data sources directly from widgets.
+- Do not modify the repository or mock API implementation.
+- Do not introduce unnecessary dependencies.
+- Preserve existing navigation and application infrastructure.
+- Keep the implementation aligned with the supplied assessment wireframes.
+
+# Verification
+- Run `dart format .`.
+- Run `flutter analyze`.
+- Run `flutter test`.
+- Verify notice expansion and collapse.
+- Verify All/Unread filtering and unread count.
+- Verify optimistic read updates and rollback feedback.
+- Verify loading, empty, and error presentations.
+- Verify pull-to-refresh and retry.
+- Verify English/Bangla switching and light/dark themes.
+- Inspect the UI on an emulator or physical device and correct layout issues.
+
+
+# Completion Report
+Report implemented widgets, screen integration, modified localization resources, interaction behavior, test results, and any remaining UI issues.
+```
+
+

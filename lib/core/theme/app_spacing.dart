@@ -1,4 +1,3 @@
-/// Centralized spacing and border-radius tokens.
 abstract final class AppSpacing {
   static const double xxs = 4;
   static const double xs = 8;

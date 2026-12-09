@@ -7,6 +7,26 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tenminscl_notify/app.dart';
 import 'package:tenminscl_notify/core/localization/app_locales.dart';
 import 'package:tenminscl_notify/core/theme/app_theme.dart';
+import 'package:tenminscl_notify/features/notices/data/repositories/notice_repository_provider.dart';
+import 'package:tenminscl_notify/features/notices/domain/entities/notice.dart';
+import 'package:tenminscl_notify/features/notices/domain/repositories/notice_repository.dart';
+
+class _SmokeNoticeRepository implements NoticeRepository {
+  @override
+  Future<List<Notice>> getNotices({bool unreadOnly = false}) async => const [];
+
+  @override
+  Future<Notice> markAsRead(String id) async => throw UnimplementedError();
+
+  @override
+  Future<int> markAllAsRead() async => 0;
+
+  @override
+  void scheduleNextLoadFailure() {}
+
+  @override
+  void scheduleNextSaveFailure() {}
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -36,7 +56,14 @@ void main() {
           fallbackLocale: AppLocales.fallbackLocale,
           startLocale: AppLocales.english,
           saveLocale: false,
-          child: const ProviderScope(child: TenMinSchoolNotifyApp()),
+          child: ProviderScope(
+            overrides: [
+              noticeRepositoryProvider.overrideWithValue(
+                _SmokeNoticeRepository(),
+              ),
+            ],
+            child: const TenMinSchoolNotifyApp(),
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -49,7 +76,7 @@ void main() {
         AppTheme.light.colorScheme.primary,
       );
       expect(materialApp.supportedLocales, AppLocales.supportedLocales);
-      expect(find.text('Notice 101'), findsOneWidget);
+      expect(find.text('Notices'), findsOneWidget);
     },
   );
 
@@ -63,11 +90,18 @@ void main() {
         fallbackLocale: AppLocales.fallbackLocale,
         startLocale: AppLocales.bangla,
         saveLocale: false,
-        child: const ProviderScope(child: TenMinSchoolNotifyApp()),
+        child: ProviderScope(
+          overrides: [
+            noticeRepositoryProvider.overrideWithValue(
+              _SmokeNoticeRepository(),
+            ),
+          ],
+          child: const TenMinSchoolNotifyApp(),
+        ),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('নোটিশ ১০১'), findsOneWidget);
+    expect(find.text('নোটিশ'), findsOneWidget);
   });
 }
