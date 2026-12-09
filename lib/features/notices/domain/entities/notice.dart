@@ -13,9 +13,16 @@ abstract class Notice with _$Notice {
     required String titleBn,
     required String bodyEn,
     required String bodyBn,
-    required String publishedAt,
+
+    /// Absolute publish moment, resolved against the API's `server_time`.
+    required DateTime publishedAt,
     required bool isRead,
+
+    /// Optional attachment link shown as a chip when the notice is opened.
+    String? link,
   }) = _Notice;
+
+  bool get hasLink => link != null && link!.isNotEmpty;
 
   String localizedTitle(String languageCode) =>
       languageCode == 'bn' ? titleBn : titleEn;

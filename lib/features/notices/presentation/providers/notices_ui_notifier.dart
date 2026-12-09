@@ -19,6 +19,17 @@ class NoticesUiNotifier extends _$NoticesUiNotifier {
     state = state.copyWith(expandedNoticeId: nextId);
   }
 
+  void expand(String noticeId) {
+    if (state.expandedNoticeId == noticeId) return;
+    state = state.copyWith(expandedNoticeId: noticeId);
+  }
+
+  /// Collapses [noticeId] if it is the currently opened notice.
+  void collapse(String noticeId) {
+    if (state.expandedNoticeId != noticeId) return;
+    state = state.copyWith(expandedNoticeId: null);
+  }
+
   void setRefreshing(bool isRefreshing) {
     if (state.isRefreshing == isRefreshing) return;
     state = state.copyWith(isRefreshing: isRefreshing);

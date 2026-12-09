@@ -19,6 +19,9 @@ class _SmokeNoticeRepository implements NoticeRepository {
   Future<Notice> markAsRead(String id) async => throw UnimplementedError();
 
   @override
+  Future<Notice> markAsUnread(String id) async => throw UnimplementedError();
+
+  @override
   Future<int> markAllAsRead() async => 0;
 
   @override
@@ -26,6 +29,9 @@ class _SmokeNoticeRepository implements NoticeRepository {
 
   @override
   void scheduleNextSaveFailure() {}
+
+  @override
+  void scheduleNextEmptyLoad() {}
 }
 
 void main() {

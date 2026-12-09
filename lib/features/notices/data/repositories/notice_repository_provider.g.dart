@@ -8,12 +8,9 @@ part of 'notice_repository_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Provides the [MockNoticeAdapter] used by the notices [Dio] client.
 
 @ProviderFor(mockNoticeAdapter)
 final mockNoticeAdapterProvider = MockNoticeAdapterProvider._();
-
-/// Provides the [MockNoticeAdapter] used by the notices [Dio] client.
 
 final class MockNoticeAdapterProvider
     extends
@@ -23,7 +20,6 @@ final class MockNoticeAdapterProvider
           MockNoticeAdapter
         >
     with $Provider<MockNoticeAdapter> {
-  /// Provides the [MockNoticeAdapter] used by the notices [Dio] client.
   MockNoticeAdapterProvider._()
     : super(
         from: null,
@@ -60,12 +56,8 @@ final class MockNoticeAdapterProvider
 
 String _$mockNoticeAdapterHash() => r'9982ca17fecae7093f3361f44076a7f89c046cd6';
 
-/// Provides the [NoticeLocalStorage] implementation.
-
 @ProviderFor(noticeLocalStorage)
 final noticeLocalStorageProvider = NoticeLocalStorageProvider._();
-
-/// Provides the [NoticeLocalStorage] implementation.
 
 final class NoticeLocalStorageProvider
     extends
@@ -75,7 +67,6 @@ final class NoticeLocalStorageProvider
           NoticeLocalStorage
         >
     with $Provider<NoticeLocalStorage> {
-  /// Provides the [NoticeLocalStorage] implementation.
   NoticeLocalStorageProvider._()
     : super(
         from: null,
@@ -113,12 +104,8 @@ final class NoticeLocalStorageProvider
 String _$noticeLocalStorageHash() =>
     r'e4bfd0d03a45099d6e33d16db4dc105bd597b18d';
 
-/// Provides the [NoticeRepository] behind the domain contract.
-
 @ProviderFor(noticeRepository)
 final noticeRepositoryProvider = NoticeRepositoryProvider._();
-
-/// Provides the [NoticeRepository] behind the domain contract.
 
 final class NoticeRepositoryProvider
     extends
@@ -128,7 +115,6 @@ final class NoticeRepositoryProvider
           NoticeRepository
         >
     with $Provider<NoticeRepository> {
-  /// Provides the [NoticeRepository] behind the domain contract.
   NoticeRepositoryProvider._()
     : super(
         from: null,
@@ -162,4 +148,4 @@ final class NoticeRepositoryProvider
   }
 }
 
-String _$noticeRepositoryHash() => r'165ad30ca939c34af4dc5cffb06c3adad105a90f';
+String _$noticeRepositoryHash() => r'82d2b5657fe40673760d8a1f3fbbf30e511a9766';

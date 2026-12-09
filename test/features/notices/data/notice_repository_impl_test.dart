@@ -42,10 +42,14 @@ void main() {
 
         expect(notices, hasLength(12));
         expect(notices.where((n) => !n.isRead), hasLength(6));
-        expect(notices.first.id, 'n_001');
-        expect(notices.first.isRead, isFalse);
-        expect(notices[1].id, 'n_002');
-        expect(notices[1].isRead, isTrue);
+        expect(notices.firstWhere((n) => n.id == 'n_001').isRead, isFalse);
+        expect(notices.firstWhere((n) => n.id == 'n_002').isRead, isTrue);
+        for (var i = 0; i < notices.length - 1; i++) {
+          expect(
+            notices[i].publishedAt.isBefore(notices[i + 1].publishedAt),
+            isFalse,
+          );
+        }
       },
     );
 
@@ -154,6 +158,27 @@ void main() {
       // Retry succeeds
       final retried = await repo.markAsRead('n_001');
       expect(retried.isRead, isTrue);
+    });
+
+    test('marks a notice as unread and persists across restart', () async {
+      final repo = createRepository();
+      await repo.getNotices();
+
+      final unread = await repo.markAsUnread('n_002');
+      expect(unread.id, 'n_002');
+      expect(unread.isRead, isFalse);
+
+      final restarted = createRepository();
+      final notices = await restarted.getNotices();
+      expect(notices.firstWhere((n) => n.id == 'n_002').isRead, isFalse);
+    });
+
+    test('one-shot empty load returns empty list once then recovers', () async {
+      final repo = createRepository();
+      repo.scheduleNextEmptyLoad();
+
+      expect(await repo.getNotices(), isEmpty);
+      expect(await repo.getNotices(), hasLength(12));
     });
 
     test('propagates NoticeNotFoundFailure for unknown notice id', () async {

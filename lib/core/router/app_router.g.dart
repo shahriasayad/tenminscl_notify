@@ -8,17 +8,13 @@ part of 'app_router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Provides the application-wide [GoRouter] configuration.
 
 @ProviderFor(appRouter)
 final appRouterProvider = AppRouterProvider._();
 
-/// Provides the application-wide [GoRouter] configuration.
-
 final class AppRouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
     with $Provider<GoRouter> {
-  /// Provides the application-wide [GoRouter] configuration.
   AppRouterProvider._()
     : super(
         from: null,
@@ -52,4 +48,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'44268ec48578c11f004707fd1455b2af1eee1222';
+String _$appRouterHash() => r'0610de85a6af880cf3ef7b7fe336686c9dcf487f';

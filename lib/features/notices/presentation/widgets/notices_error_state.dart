@@ -14,42 +14,52 @@ class NoticesErrorState extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(AppSpacing.xl.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 72.w,
-              height: 72.w,
-              decoration: BoxDecoration(
-                color: colorScheme.errorContainer,
-                shape: BoxShape.circle,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: Padding(
+                padding: EdgeInsets.all(AppSpacing.xl.w),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 72.w,
+                      height: 72.w,
+                      decoration: BoxDecoration(
+                        color: colorScheme.errorContainer,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.warning_amber_rounded,
+                        size: 36.w,
+                        color: colorScheme.error,
+                      ),
+                    ),
+                    AppSpacing.md.vSpace,
+                    Text(
+                      'error_title'.tr(),
+                      style: theme.textTheme.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    AppSpacing.xs.vSpace,
+                    Text(
+                      'error_subtitle'.tr(),
+                      style: theme.textTheme.bodySmall,
+                      textAlign: TextAlign.center,
+                    ),
+                    AppSpacing.md.vSpace,
+                    FilledButton(onPressed: onRetry, child: Text('retry'.tr())),
+                  ],
+                ),
               ),
-              child: Icon(
-                Icons.warning_amber_rounded,
-                size: 36.w,
-                color: colorScheme.error,
-              ),
             ),
-            AppSpacing.md.vSpace,
-            Text(
-              'error_title'.tr(),
-              style: theme.textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            AppSpacing.xs.vSpace,
-            Text(
-              'error_subtitle'.tr(),
-              style: theme.textTheme.bodySmall,
-              textAlign: TextAlign.center,
-            ),
-            AppSpacing.md.vSpace,
-            FilledButton(onPressed: onRetry, child: Text('retry'.tr())),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

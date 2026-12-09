@@ -8,14 +8,9 @@ part of 'notices_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Derives the visible notices list from the canonical [NoticesNotifier] state
-/// and the active [NoticeFilter] without triggering API requests.
 
 @ProviderFor(filteredNotices)
 final filteredNoticesProvider = FilteredNoticesProvider._();
-
-/// Derives the visible notices list from the canonical [NoticesNotifier] state
-/// and the active [NoticeFilter] without triggering API requests.
 
 final class FilteredNoticesProvider
     extends
@@ -25,8 +20,6 @@ final class FilteredNoticesProvider
           AsyncValue<List<Notice>>
         >
     with $Provider<AsyncValue<List<Notice>>> {
-  /// Derives the visible notices list from the canonical [NoticesNotifier] state
-  /// and the active [NoticeFilter] without triggering API requests.
   FilteredNoticesProvider._()
     : super(
         from: null,
@@ -61,18 +54,13 @@ final class FilteredNoticesProvider
   }
 }
 
-String _$filteredNoticesHash() => r'71e0014de89fa72c476c0ae2529e830e6840451c';
-
-/// Derives the unread notice count from the canonical [NoticesNotifier] state.
+String _$filteredNoticesHash() => r'767c83ab1f0fbf1f717dc1e3e10b0f4d65580602';
 
 @ProviderFor(unreadNoticeCount)
 final unreadNoticeCountProvider = UnreadNoticeCountProvider._();
 
-/// Derives the unread notice count from the canonical [NoticesNotifier] state.
-
 final class UnreadNoticeCountProvider extends $FunctionalProvider<int, int, int>
     with $Provider<int> {
-  /// Derives the unread notice count from the canonical [NoticesNotifier] state.
   UnreadNoticeCountProvider._()
     : super(
         from: null,

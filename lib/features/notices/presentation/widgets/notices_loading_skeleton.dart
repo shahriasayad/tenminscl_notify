@@ -33,51 +33,45 @@ class _SkeletonCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final placeholderColor = colorScheme.surfaceContainerHighest;
 
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(AppSpacing.md.w),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 40.w,
-              height: 40.w,
-              decoration: BoxDecoration(
-                color: placeholderColor,
-                borderRadius: BorderRadius.circular(AppSpacing.radiusSm.r),
-              ),
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: AppSpacing.xs.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 48.w,
+            height: 48.w,
+            decoration: BoxDecoration(
+              color: placeholderColor,
+              borderRadius: BorderRadius.circular(AppSpacing.radiusMd.r),
             ),
-            AppSpacing.sm.hSpace,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    height: 14.h,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: placeholderColor,
-                      borderRadius: BorderRadius.circular(
-                        AppSpacing.radiusSm.r,
-                      ),
-                    ),
+          ),
+          AppSpacing.sm.hSpace,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  height: 14.h,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: placeholderColor,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusSm.r),
                   ),
-                  AppSpacing.xs.vSpace,
-                  Container(
-                    height: 12.h,
-                    width: 140.w,
-                    decoration: BoxDecoration(
-                      color: placeholderColor,
-                      borderRadius: BorderRadius.circular(
-                        AppSpacing.radiusSm.r,
-                      ),
-                    ),
+                ),
+                AppSpacing.xs.vSpace,
+                Container(
+                  height: 12.h,
+                  width: 140.w,
+                  decoration: BoxDecoration(
+                    color: placeholderColor,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusSm.r),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -104,6 +104,13 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        backgroundColor: brightness == Brightness.dark
+            ? AppColors.darkTextPrimary
+            : AppColors.ink,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: brightness == Brightness.dark ? AppColors.ink : Colors.white,
+        ),
+        actionTextColor: AppColors.primary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
         ),

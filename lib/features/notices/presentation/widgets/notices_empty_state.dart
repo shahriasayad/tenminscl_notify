@@ -5,14 +5,33 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/screen_util.dart';
 
 class NoticesEmptyState extends StatelessWidget {
-  const NoticesEmptyState({super.key, required this.isUnreadFilter});
+  const NoticesEmptyState({
+    super.key,
+    required this.isUnreadFilter,
+    this.isCategoryFilter = false,
+  });
 
   final bool isUnreadFilter;
+  final bool isCategoryFilter;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+
+    final (icon, title, subtitle) = isUnreadFilter
+        ? (
+            Icons.done_all_rounded,
+            'unread_empty_title'.tr(),
+            'unread_empty_subtitle'.tr(),
+          )
+        : isCategoryFilter
+        ? (
+            Icons.filter_list_off_rounded,
+            'category_empty_title'.tr(),
+            'category_empty_subtitle'.tr(),
+          )
+        : (Icons.campaign_rounded, 'empty_title'.tr(), 'empty_subtitle'.tr());
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -33,27 +52,17 @@ class NoticesEmptyState extends StatelessWidget {
                         color: colorScheme.primaryContainer,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(
-                        isUnreadFilter
-                            ? Icons.done_all_rounded
-                            : Icons.campaign_rounded,
-                        size: 36.w,
-                        color: colorScheme.primary,
-                      ),
+                      child: Icon(icon, size: 36.w, color: colorScheme.primary),
                     ),
                     AppSpacing.md.vSpace,
                     Text(
-                      isUnreadFilter
-                          ? 'unread_empty_title'.tr()
-                          : 'empty_title'.tr(),
+                      title,
                       style: theme.textTheme.titleMedium,
                       textAlign: TextAlign.center,
                     ),
                     AppSpacing.xs.vSpace,
                     Text(
-                      isUnreadFilter
-                          ? 'unread_empty_subtitle'.tr()
-                          : 'empty_subtitle'.tr(),
+                      subtitle,
                       style: theme.textTheme.bodySmall,
                       textAlign: TextAlign.center,
                     ),

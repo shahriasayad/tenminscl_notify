@@ -15,6 +15,7 @@ _NoticeDto _$NoticeDtoFromJson(Map<String, dynamic> json) => _NoticeDto(
   bodyBn: json['body_bn'] as String,
   publishedAt: json['published_at'] as String,
   isRead: json['is_read'] as bool,
+  link: json['link'] as String?,
 );
 
 Map<String, dynamic> _$NoticeDtoToJson(_NoticeDto instance) =>
@@ -27,4 +28,5 @@ Map<String, dynamic> _$NoticeDtoToJson(_NoticeDto instance) =>
       'body_bn': instance.bodyBn,
       'published_at': instance.publishedAt,
       'is_read': instance.isRead,
+      'link': ?instance.link,
     };

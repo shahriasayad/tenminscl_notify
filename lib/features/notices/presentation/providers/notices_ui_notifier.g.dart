@@ -8,18 +8,12 @@ part of 'notices_ui_notifier.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Manages UI-only interaction state for notices (filter, expansion, refresh,
-/// and recoverable mutation errors).
 
 @ProviderFor(NoticesUiNotifier)
 final noticesUiProvider = NoticesUiNotifierProvider._();
 
-/// Manages UI-only interaction state for notices (filter, expansion, refresh,
-/// and recoverable mutation errors).
 final class NoticesUiNotifierProvider
     extends $NotifierProvider<NoticesUiNotifier, NoticesUiState> {
-  /// Manages UI-only interaction state for notices (filter, expansion, refresh,
-  /// and recoverable mutation errors).
   NoticesUiNotifierProvider._()
     : super(
         from: null,
@@ -47,10 +41,7 @@ final class NoticesUiNotifierProvider
   }
 }
 
-String _$noticesUiNotifierHash() => r'9f6a03ba7da37b855f0cdf88e75694d11dfe6481';
-
-/// Manages UI-only interaction state for notices (filter, expansion, refresh,
-/// and recoverable mutation errors).
+String _$noticesUiNotifierHash() => r'21248b71a8afd7eda718edb57c18399e0ae6a724';
 
 abstract class _$NoticesUiNotifier extends $Notifier<NoticesUiState> {
   NoticesUiState build();

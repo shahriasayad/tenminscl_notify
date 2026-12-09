@@ -59,17 +59,14 @@ class NoticesNotifier extends _$NoticesNotifier {
       final fresh = await _repository.getNotices();
       if (!ref.mounted || epoch != _loadEpoch) return;
       state = AsyncData(fresh);
-    } on NoticeFailure catch (failure) {
+    } on NoticeFailure catch (failure, stackTrace) {
       if (!ref.mounted || epoch != _loadEpoch) return;
-      state = AsyncData(previous);
-      ui.setMutationFailure(NoticeMutationFailure.refresh(failure: failure));
-    } catch (error) {
+      state = AsyncError(failure, stackTrace);
+    } catch (error, stackTrace) {
       if (!ref.mounted || epoch != _loadEpoch) return;
-      state = AsyncData(previous);
-      ui.setMutationFailure(
-        NoticeMutationFailure.refresh(
-          failure: NoticeFailure.unexpected(message: error.toString()),
-        ),
+      state = AsyncError(
+        NoticeFailure.unexpected(message: error.toString()),
+        stackTrace,
       );
     } finally {
       if (ref.mounted && epoch == _loadEpoch) {
@@ -107,29 +104,89 @@ class NoticesNotifier extends _$NoticesNotifier {
       }
     } on NoticeFailure catch (failure) {
       if (!ref.mounted) return;
-      _rollbackSingleNotice(
-        id: id,
-        startLoadEpoch: startLoadEpoch,
-        startMarkAllEpoch: startMarkAllEpoch,
-      );
-      ui.setMutationFailure(
-        NoticeMutationFailure.markAsRead(noticeId: id, failure: failure),
-      );
+      _onMarkAsReadFailed(id, failure, startLoadEpoch, startMarkAllEpoch);
     } catch (error) {
       if (!ref.mounted) return;
-      _rollbackSingleNotice(
-        id: id,
-        startLoadEpoch: startLoadEpoch,
-        startMarkAllEpoch: startMarkAllEpoch,
-      );
-      ui.setMutationFailure(
-        NoticeMutationFailure.markAsRead(
-          noticeId: id,
-          failure: NoticeFailure.unexpected(message: error.toString()),
-        ),
+      _onMarkAsReadFailed(
+        id,
+        NoticeFailure.unexpected(message: error.toString()),
+        startLoadEpoch,
+        startMarkAllEpoch,
       );
     } finally {
       _inFlightNoticeIds.remove(id);
+    }
+  }
+
+  void _onMarkAsReadFailed(
+    String id,
+    NoticeFailure failure,
+    int startLoadEpoch,
+    int startMarkAllEpoch,
+  ) {
+    final rolledBack = _rollbackSingleNotice(
+      id: id,
+      restoreIsRead: false,
+      startLoadEpoch: startLoadEpoch,
+      startMarkAllEpoch: startMarkAllEpoch,
+    );
+    final ui = ref.read(noticesUiProvider.notifier);
+    if (rolledBack) ui.collapse(id);
+    ui.setMutationFailure(
+      NoticeMutationFailure.markAsRead(noticeId: id, failure: failure),
+    );
+  }
+
+  /// Optimistically marks [id] as unread (swipe / undo) with rollback.
+  Future<void> markAsUnread(String id) async {
+    final currentList = state.value;
+    if (currentList == null) return;
+    if (_inFlightNoticeIds.contains(id) || _isMarkingAll) return;
+
+    final targetIndex = currentList.indexWhere((n) => n.id == id);
+    if (targetIndex == -1 || !currentList[targetIndex].isRead) return;
+
+    _inFlightNoticeIds.add(id);
+    final startLoadEpoch = _loadEpoch;
+    final ui = ref.read(noticesUiProvider.notifier);
+    ui.clearMutationFailure();
+
+    state = AsyncData([
+      for (final notice in currentList)
+        if (notice.id == id) notice.copyWith(isRead: false) else notice,
+    ]);
+
+    NoticeFailure? failure;
+    try {
+      await _repository.markAsUnread(id);
+    } on NoticeFailure catch (error) {
+      failure = error;
+    } catch (error) {
+      failure = NoticeFailure.unexpected(message: error.toString());
+    } finally {
+      _inFlightNoticeIds.remove(id);
+    }
+
+    if (failure == null || !ref.mounted) return;
+    _rollbackSingleNotice(
+      id: id,
+      restoreIsRead: true,
+      startLoadEpoch: startLoadEpoch,
+      startMarkAllEpoch: _markAllSuccessEpoch,
+    );
+    ui.setMutationFailure(
+      NoticeMutationFailure.markAsUnread(noticeId: id, failure: failure),
+    );
+  }
+
+  /// Toggles the read state of [id] (used by swipe gestures and undo).
+  Future<void> toggleRead(String id) async {
+    final notice = state.value?.where((n) => n.id == id).firstOrNull;
+    if (notice == null) return;
+    if (notice.isRead) {
+      await markAsUnread(id);
+    } else {
+      await markAsRead(id);
     }
   }
 
@@ -194,11 +251,16 @@ class NoticesNotifier extends _$NoticesNotifier {
     final failure = ref.read(noticesUiProvider).mutationFailure;
     if (failure == null) return;
 
-    ref.read(noticesUiProvider.notifier).clearMutationFailure();
+    final ui = ref.read(noticesUiProvider.notifier);
+    ui.clearMutationFailure();
 
     switch (failure) {
       case MarkAsReadMutationFailure(:final noticeId):
+        // Retrying finishes the original "open + mark read" intent.
+        ui.expand(noticeId);
         await markAsRead(noticeId);
+      case MarkAsUnreadMutationFailure(:final noticeId):
+        await markAsUnread(noticeId);
       case MarkAllAsReadMutationFailure():
         await markAllAsRead();
       case RefreshMutationFailure():
@@ -212,22 +274,28 @@ class NoticesNotifier extends _$NoticesNotifier {
   /// Triggers the repository's one-shot save failure switch (debug helper).
   void scheduleNextSaveFailure() => _repository.scheduleNextSaveFailure();
 
-  void _rollbackSingleNotice({
+  /// Makes the next load return no notices once (debug helper).
+  void scheduleNextEmptyLoad() => _repository.scheduleNextEmptyLoad();
+
+  /// Restores [id] to [restoreIsRead]. Returns whether the rollback applied.
+  bool _rollbackSingleNotice({
     required String id,
+    required bool restoreIsRead,
     required int startLoadEpoch,
     required int startMarkAllEpoch,
   }) {
     if (_loadEpoch != startLoadEpoch ||
         _markAllSuccessEpoch != startMarkAllEpoch) {
-      return;
+      return false;
     }
     final latest = state.value;
-    if (latest == null) return;
+    if (latest == null) return false;
 
     state = AsyncData([
       for (final notice in latest)
-        if (notice.id == id) notice.copyWith(isRead: false) else notice,
+        if (notice.id == id) notice.copyWith(isRead: restoreIsRead) else notice,
     ]);
+    return true;
   }
 
   void _rollbackMarkAll({

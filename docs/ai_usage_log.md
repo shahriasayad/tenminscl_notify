@@ -121,243 +121,24 @@ Do not proceed to the next implementation phase. Do not report successful verifi
 ## Prompt 2 — Notices Data & Domain Layers
 
 ```markdown
-# Task
-Implement the Notices feature's data and domain layers, including typed models, mock API, repository abstraction, and persistent read-state storage.
+Implement the Notices `data` and `domain` layers per `Assessment Brief.pdf`:
+- Freezed `Notice` entity, `NoticeFailure`, and JSON-serializable DTOs
+- Mock Dio `HttpClientAdapter` serving 12 English/Bangla notices from local JSON (`GET /notices`, `GET /notices?filter=unread`, `POST /notices/{id}/read`, `POST /notices/read-all`) with in-memory read state and one-shot load/save failure switches
+- `NoticeRepository` contract in `domain/` and `NoticeRepositoryImpl` in `data/`
+- Persistent `{noticeId: bool}` read-state overrides via `shared_preferences` (persisting only on successful saves)
 
-# Context
-Source of truth: `Assessment Brief.pdf`.
-
-The existing project foundation has already been established. Inspect the actual implementation before making changes.
-
-Mandatory stack:
-- flutter_riverpod
-- riverpod_annotation
-- dio
-- freezed
-- Dart 3
-
-Architecture:
-`lib/features/notices/{data,domain,presentation}`
-
-# Requirements
-
-## 1. Existing Architecture Inspection
-- Inspect existing project structure, dependencies, generated files, and `.agent` instructions.
-- Review the current theme, localization, and architecture without modifying unrelated components.
-- Reuse existing infrastructure and conventions.
-- Read the complete assessment brief, including the mock JSON data and API contract.
-
-## 2. Domain and Data Models
-Implement immutable, strongly typed models using Freezed where appropriate.
-
-Notice fields:
-- id
-- category
-- title_en
-- title_bn
-- body_en
-- body_bn
-- published_at
-- is_read
-
-Also model the API response structures:
-- GET response: server_time, notices
-- Single-read response: id, is_read
-- Read-all response: updated
-
-Implement appropriate JSON serialization and deserialization.
-
-## 3. Mock API
-Implement the mock API using Dio with a mock adapter or a plain fake implementation, selecting the approach that best fits the existing architecture.
-
-Support these endpoints:
-
-- GET `/notices`
-- GET `/notices?filter=unread`
-- POST `/notices/{id}/read`
-- POST `/notices/read-all`
-
-Requirements:
-- Load fictional notice data from a local JSON asset.
-- Include all 12 notices required by the assessment.
-- Maintain read flags in mock API memory.
-- Return updated state on subsequent GET requests.
-- Implement a one-shot debug failure mechanism for the next load or save operation.
-- Reset the failure flag after triggering it.
-- Return appropriate response structures and error behavior.
-
-Do not introduce a real backend or API credentials.
-
-## 4. Repository Layer
-Implement:
-- Abstract repository contract in the domain layer.
-- Concrete repository implementation in the data layer.
-- Data-source abstraction where justified.
-- Typed return values and predictable error propagation.
-
-The presentation layer must not depend on Dio, mock API internals, or data-layer implementations.
-
-## 5. Persistent Read State
-Persist notice read/unread flags using an existing compatible storage solution or the smallest appropriate additional dependency.
-
-Requirements:
-- Restore saved read states after application restart.
-- Preserve server-provided initial states when no local override exists.
-- Synchronize persisted states with successfully completed read operations.
-- Ensure failed save operations do not persist unsuccessful changes.
-- Keep mock API memory and local storage consistent.
-
-Do not persist unnecessary notice content when only read-state overrides are required.
-
-## 6. Technical Constraints
-- Keep domain models independent of infrastructure.
-- Use proper asynchronous handling and null safety.
-- Avoid duplicated serialization or repository logic.
-- Avoid unnecessary abstractions and dependencies.
-- Do not implement presentation screens or UI.
-- Do not implement Riverpod presentation providers in this phase.
-- Do not modify routing, theme, or unrelated application infrastructure.
-- Follow existing naming conventions and `.agent` rules.
-
-
-# Verification
-
-Implement relevant unit tests covering:
-
-1. JSON deserialization and serialization.
-2. Fetching all notices.
-3. Fetching unread notices.
-4. Single-notice read operation.
-5. Mark-all-read operation.
-6. Initial read-state restoration.
-7. Persistence across repository reinitialization.
-8. One-shot mock API load failure.
-9. One-shot mock API save failure.
-10. Error propagation through the repository.
-
-Run:
-- `dart run build_runner build --delete-conflicting-outputs` when code generation is required.
-- `dart format .`
-- `flutter analyze`
-- `flutter test`
-
-Fix all errors introduced by the implementation.
-
-# Completion Report
-
-Report:
-- Implemented files and responsibilities.
-- Final data/domain architecture.
-- Mock API implementation details.
-- Persistence strategy.
-- Dependency changes and justification.
-- Test coverage and actual results.
-- Remaining issues or blockers.
-
-Do not proceed to presentation providers or UI implementation. Stop after completing and verifying this phase.
+Add unit tests for serialization, endpoints, persistence across restarts, and failures.
 ```
-
 
 ## Prompt 3 — Notices Riverpod State Management
 
 ```markdown
-# Task
-Implement the Notices feature's Riverpod state management, including asynchronous data loading, filtering, optimistic mutations, rollback, and refresh coordination.
+Implement Riverpod state management for Notices using `riverpod_annotation`:
+- Separate canonical notice data (`NoticesNotifier`) from UI interaction state (`NoticesUiNotifier`) and derived filter/unread-count providers
+- Optimistic `markAsRead` and `markAllAsRead` with scoped rollback, duplicate/overlap guards, and pull-to-refresh preserving existing content
 
-# Context
-Use the existing domain models, repository contract, and data-layer implementation.
-
-# Requirements
-
-## 1. Provider Architecture
-- Implement providers using `riverpod_annotation`.
-- Create the necessary generated provider declarations.
-- Separate data-fetching state from UI interaction state where appropriate.
-- Keep repository access behind the domain contract.
-- Avoid duplicated state and unnecessary provider dependencies.
-
-## 2. Notice State
-Support:
-- Initial loading.
-- Successfully loaded notices.
-- Empty notice collection.
-- Fetch failure.
-- Refreshing existing data.
-- Current All/Unread filter.
-- Dynamically calculated unread count.
-- Currently expanded notice ID.
-
-## 3. Filtering
-- All: display every notice.
-- Unread: display only notices where `is_read == false`.
-- Calculate unread count from the canonical notice state.
-- Filter changes must not trigger unnecessary API requests.
-- Preserve notice state when switching filters.
-
-## 4. Optimistic Mutations
-
-**Single notice:**
-- Immediately update the selected notice to read.
-- Immediately recalculate unread count.
-- Execute repository mutation.
-- On failure, restore the previous state.
-- Expose a recoverable mutation error with retry capability.
-
-**Mark all read:**
-- Optimistically mark all unread notices as read.
-- Update unread count immediately.
-- Execute repository mutation.
-- On failure, restore the complete previous read-state snapshot.
-- Expose a recoverable error.
-
-## 5. Concurrency and Consistency
-- Prevent duplicate mutations for the same notice.
-- Prevent overlapping mark-all operations.
-- Handle concurrent single-notice and mark-all operations without stale-state overwrites.
-- Ensure rollback only affects state owned by the failed operation.
-- Prevent asynchronous responses from overwriting newer state.
-- Keep repository persistence and provider state consistent.
-
-## 6. Refresh and Retry
-- Implement pull-to-refresh-compatible state operations.
-- Preserve existing content during refresh where appropriate.
-- Support retry after initial fetch failure.
-- Reconcile refreshed repository data with persisted read states.
-
-## 7. Presentation Integration
-Expose typed, UI-consumable state and notifier methods for:
-- Loading notices.
-- Changing filters.
-- Expanding/collapsing notices.
-- Marking individual notices as read.
-- Marking all notices as read.
-- Refreshing.
-- Retrying failed mutations.
-
-Do not implement widgets or screens in this phase.
-
-# Verification
-
-Add focused provider/unit tests covering:
-- Initial loading and successful fetch.
-- Empty and error states.
-- All/Unread filtering.
-- Unread count updates.
-- Optimistic single-read operation.
-- Single-read rollback.
-- Optimistic mark-all operation.
-- Mark-all rollback.
-- Duplicate mutation protection.
-- Concurrent mutation consistency.
-- Refresh and retry behavior.
-
-Run code generation, `dart format .`, `flutter analyze`, and `flutter test`.
-
-
-# Completion Report
-Summarize implemented providers, state ownership, mutation coordination, rollback strategy, test results, and modified files.
+Add provider unit tests covering loading, empty/error states, filtering, optimistic updates, rollback isolation, concurrency, and retry.
 ```
-
 
 ## Prompt 4 — Notice Board Presentation Layer
 
@@ -450,3 +231,11 @@ Report implemented widgets, screen integration, modified localization resources,
 ```
 
 
+
+
+## Prompt 5 — Visual & Functional Compliance Audit + Gap Fixes
+
+```markdown
+## Task
+Perform a comprehensive visual and functional compliance audit of the existing application against the original assignment PDF and the six reference screens I will provide.
+```

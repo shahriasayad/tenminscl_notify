@@ -12,12 +12,24 @@ part 'notices_providers.g.dart';
 AsyncValue<List<Notice>> filteredNotices(Ref ref) {
   final noticesAsync = ref.watch(noticesProvider);
   final filter = ref.watch(noticesUiProvider.select((ui) => ui.filter));
+  final expandedId = ref.watch(
+    noticesUiProvider.select((ui) => ui.expandedNoticeId),
+  );
 
   return noticesAsync.whenData((notices) {
-    if (filter == NoticeFilter.unread) {
-      return notices.where((notice) => !notice.isRead).toList();
-    }
-    return notices;
+    return switch (filter) {
+      NoticeFilter.all => notices,
+      // Keep the notice the user just opened visible: opening marks it read,
+      // and it must not vanish from under their finger.
+      NoticeFilter.unread =>
+        notices.where((n) => !n.isRead || n.id == expandedId).toList(),
+      NoticeFilter.exams =>
+        notices.where((n) => n.category == 'exams').toList(),
+      NoticeFilter.classes =>
+        notices.where((n) => n.category == 'classes').toList(),
+      NoticeFilter.general =>
+        notices.where((n) => n.category == 'general').toList(),
+    };
   });
 }
 

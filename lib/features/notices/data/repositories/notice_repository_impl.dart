@@ -33,6 +33,10 @@ class NoticeRepositoryImpl implements NoticeRepository {
   bool _isHydrated = false;
   final Set<String> _knownNoticeIds = <String>{};
 
+  /// Last notices returned by the API, used to build mutation results without
+  /// an extra (slow) `GET /notices` round trip.
+  final Map<String, Notice> _lastKnown = <String, Notice>{};
+
   @override
   Future<List<Notice>> getNotices({bool unreadOnly = false}) {
     return _guard(() async {
@@ -40,11 +44,17 @@ class NoticeRepositoryImpl implements NoticeRepository {
       final response = await _remoteDataSource.fetchNotices(
         unreadOnly: unreadOnly,
       );
+      final serverTime = DateTime.tryParse(response.serverTime);
 
       final notices = response.notices.map((dto) {
         _knownNoticeIds.add(dto.id);
-        return dto.toDomain(isReadOverride: overrides[dto.id]);
-      }).toList();
+        final notice = dto.toDomain(
+          serverTime: serverTime,
+          isReadOverride: overrides[dto.id],
+        );
+        _lastKnown[dto.id] = notice;
+        return notice;
+      }).toList()..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
 
       if (unreadOnly) {
         return notices.where((notice) => !notice.isRead).toList();
@@ -54,17 +64,35 @@ class NoticeRepositoryImpl implements NoticeRepository {
   }
 
   @override
-  Future<Notice> markAsRead(String id) {
+  Future<Notice> markAsRead(String id) => _setReadState(id, isRead: true);
+
+  @override
+  Future<Notice> markAsUnread(String id) => _setReadState(id, isRead: false);
+
+  Future<Notice> _setReadState(String id, {required bool isRead}) {
     return _guard(() async {
       await _ensureHydrated();
-      final result = await _remoteDataSource.markAsRead(id);
+      final result = isRead
+          ? await _remoteDataSource.markAsRead(id)
+          : await _remoteDataSource.markAsUnread(id);
       await _localStorage.saveReadOverride(result.id, result.isRead);
 
+      final cached = _lastKnown[result.id];
+      if (cached != null) {
+        final updated = cached.copyWith(isRead: result.isRead);
+        _lastKnown[result.id] = updated;
+        return updated;
+      }
+
       final response = await _remoteDataSource.fetchNotices();
+      final serverTime = DateTime.tryParse(response.serverTime);
       for (final dto in response.notices) {
         _knownNoticeIds.add(dto.id);
         if (dto.id == result.id) {
-          return dto.toDomain(isReadOverride: result.isRead);
+          return dto.toDomain(
+            serverTime: serverTime,
+            isReadOverride: result.isRead,
+          );
         }
       }
 
@@ -89,6 +117,10 @@ class NoticeRepositoryImpl implements NoticeRepository {
         await _localStorage.saveReadOverrides({
           for (final id in _knownNoticeIds) id: true,
         });
+        for (final id in _knownNoticeIds) {
+          final cached = _lastKnown[id];
+          if (cached != null) _lastKnown[id] = cached.copyWith(isRead: true);
+        }
       }
 
       return result.updated;
@@ -103,6 +135,11 @@ class NoticeRepositoryImpl implements NoticeRepository {
   @override
   void scheduleNextSaveFailure() {
     _mockAdapter?.scheduleNextSaveFailure();
+  }
+
+  @override
+  void scheduleNextEmptyLoad() {
+    _mockAdapter?.scheduleNextEmptyLoad();
   }
 
   Future<Map<String, bool>> _ensureHydrated() async {

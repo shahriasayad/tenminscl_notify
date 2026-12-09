@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/network/connectivity.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../domain/repositories/notice_repository.dart';
 import '../datasources/mock_notice_adapter.dart';
@@ -26,7 +27,11 @@ NoticeLocalStorage noticeLocalStorage(Ref ref) {
 NoticeRepository noticeRepository(Ref ref) {
   final baseDio = ref.watch(dioClientProvider);
   final adapter = ref.watch(mockNoticeAdapterProvider);
-  final dio = Dio(baseDio.options)..httpClientAdapter = adapter;
+  final dio = Dio(baseDio.options)
+    ..httpClientAdapter = adapter
+    ..interceptors.add(
+      ConnectivityInterceptor(ref.watch(connectivityCheckerProvider)),
+    );
 
   return NoticeRepositoryImpl(
     remoteDataSource: DioNoticeRemoteDataSource(dio),

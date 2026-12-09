@@ -4,7 +4,7 @@ import '../../domain/failures/notice_failure.dart';
 
 part 'notices_ui_state.freezed.dart';
 
-enum NoticeFilter { all, unread }
+enum NoticeFilter { all, unread, exams, classes, general }
 
 @freezed
 sealed class NoticeMutationFailure with _$NoticeMutationFailure {
@@ -12,6 +12,11 @@ sealed class NoticeMutationFailure with _$NoticeMutationFailure {
     required String noticeId,
     required NoticeFailure failure,
   }) = MarkAsReadMutationFailure;
+
+  const factory NoticeMutationFailure.markAsUnread({
+    required String noticeId,
+    required NoticeFailure failure,
+  }) = MarkAsUnreadMutationFailure;
 
   const factory NoticeMutationFailure.markAllAsRead({
     required NoticeFailure failure,

@@ -39,7 +39,7 @@ final class NoticesNotifierProvider
   NoticesNotifier create() => NoticesNotifier();
 }
 
-String _$noticesNotifierHash() => r'3f55cdfcac5622ba0731574c184cb07b88652129';
+String _$noticesNotifierHash() => r'c7a28d5ce9a8766fa71f1b13f84626eb5d195964';
 
 /// Manages canonical notice data, optimistic read mutations, rollback, and
 /// refresh/retry coordination.

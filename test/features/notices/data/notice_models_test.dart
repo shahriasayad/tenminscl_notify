@@ -27,7 +27,9 @@ void main() {
       expect(dto.isRead, isFalse);
       expect(dto.toJson(), json);
 
-      final entity = dto.toDomain();
+      final entity = dto.toDomain(serverTime: DateTime.utc(2026, 12, 9, 12, 0));
+      expect(entity.publishedAt, DateTime(2026, 12, 9, 9, 45));
+      expect(entity.hasLink, isFalse);
       expect(entity.localizedTitle('en'), 'Class rescheduled');
       expect(entity.localizedTitle('bn'), 'ক্লাসের সময় পরিবর্তন');
       expect(

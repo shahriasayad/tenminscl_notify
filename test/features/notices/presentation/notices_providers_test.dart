@@ -18,13 +18,15 @@ class _FakeNoticeRepository implements NoticeRepository {
   List<Notice> _notices;
   int getNoticesCalls = 0;
   final Map<String, int> markAsReadCalls = {};
+  final Map<String, int> markAsUnreadCalls = {};
   int markAllAsReadCalls = 0;
 
   Future<List<Notice>> Function()? onGetNotices;
   Future<Notice> Function(String id)? onMarkAsRead;
+  Future<Notice> Function(String id)? onMarkAsUnread;
   Future<int> Function()? onMarkAllAsRead;
 
-  static List<Notice> _defaultNotices() => const [
+  static List<Notice> _defaultNotices() => [
     Notice(
       id: 'n_001',
       category: 'classes',
@@ -32,7 +34,7 @@ class _FakeNoticeRepository implements NoticeRepository {
       titleBn: 'ক্লাসের সময় পরিবর্তন',
       bodyEn: 'Math class moved.',
       bodyBn: 'গণিত ক্লাস পরিবর্তিত।',
-      publishedAt: '09:45:00',
+      publishedAt: DateTime(2026, 12, 9, 9, 45),
       isRead: false,
     ),
     Notice(
@@ -42,7 +44,7 @@ class _FakeNoticeRepository implements NoticeRepository {
       titleBn: 'ছুটির বিজ্ঞপ্তি',
       bodyEn: 'Monday off.',
       bodyBn: 'সোমবার ছুটি।',
-      publishedAt: '11:59:59',
+      publishedAt: DateTime(2026, 12, 8, 11, 59, 59),
       isRead: true,
     ),
     Notice(
@@ -52,7 +54,7 @@ class _FakeNoticeRepository implements NoticeRepository {
       titleBn: 'পরীক্ষার অনুস্মারক',
       bodyEn: 'Model Test 2.',
       bodyBn: 'মডেল টেস্ট ২।',
-      publishedAt: '16:00:01',
+      publishedAt: DateTime(2026, 12, 9, 16, 0, 1),
       isRead: false,
     ),
   ];
@@ -83,6 +85,19 @@ class _FakeNoticeRepository implements NoticeRepository {
   }
 
   @override
+  Future<Notice> markAsUnread(String id) async {
+    markAsUnreadCalls[id] = (markAsUnreadCalls[id] ?? 0) + 1;
+    if (onMarkAsUnread != null) {
+      return onMarkAsUnread!(id);
+    }
+    _notices = [
+      for (final n in _notices)
+        if (n.id == id) n.copyWith(isRead: false) else n,
+    ];
+    return _notices.firstWhere((n) => n.id == id);
+  }
+
+  @override
   Future<int> markAllAsRead() async {
     markAllAsReadCalls++;
     if (onMarkAllAsRead != null) {
@@ -98,6 +113,9 @@ class _FakeNoticeRepository implements NoticeRepository {
 
   @override
   void scheduleNextSaveFailure() {}
+
+  @override
+  void scheduleNextEmptyLoad() {}
 }
 
 ProviderContainer _createContainer(_FakeNoticeRepository repo) {
@@ -416,10 +434,10 @@ void main() {
       await refreshFuture;
 
       expect(container.read(noticesUiProvider).isRefreshing, isFalse);
-      expect(container.read(noticesProvider).value, hasLength(3));
+      expect(container.read(noticesProvider).hasError, isTrue);
       expect(
-        container.read(noticesUiProvider).mutationFailure,
-        isA<RefreshMutationFailure>(),
+        container.read(noticesProvider).error,
+        isA<NoticeNetworkFailure>(),
       );
     });
   });

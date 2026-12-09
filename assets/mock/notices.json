@@ -28,7 +28,8 @@
       "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
       "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
       "published_at": "16:00:01",
-      "is_read": false
+      "is_read": false,
+      "link": "https://example.com/exams/model-test-2-syllabus.pdf"
     },
     {
       "id": "n_004",
@@ -48,7 +49,8 @@
       "body_en": "Yesterday's English class recording is now available.",
       "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
       "published_at": "19:00:00",
-      "is_read": true
+      "is_read": true,
+      "link": "https://example.com/classes/english-recording"
     },
     {
       "id": "n_006",
@@ -98,7 +100,8 @@
       "body_en": "Chapter 5 Biology lecture slides and summary PDF are ready for download.",
       "body_bn": "জীববিজ্ঞান ৫ম অধ্যায়ের লেকচার স্লাইড ও সারাংশ পিডিএফ ডাউনলোডের জন্য প্রস্তুত।",
       "published_at": "15:10:00",
-      "is_read": true
+      "is_read": true,
+      "link": "https://example.com/notes/study-notes.pdf"
     },
     {
       "id": "n_011",

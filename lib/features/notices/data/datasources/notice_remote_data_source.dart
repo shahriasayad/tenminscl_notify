@@ -10,6 +10,8 @@ abstract interface class NoticeRemoteDataSource {
 
   Future<MarkReadResponseDto> markAsRead(String id);
 
+  Future<MarkReadResponseDto> markAsUnread(String id);
+
   Future<ReadAllResponseDto> markAllAsRead();
 }
 
@@ -31,6 +33,14 @@ class DioNoticeRemoteDataSource implements NoticeRemoteDataSource {
   @override
   Future<MarkReadResponseDto> markAsRead(String id) async {
     final response = await _dio.post<Map<String, dynamic>>('/notices/$id/read');
+    return MarkReadResponseDto.fromJson(response.data!);
+  }
+
+  @override
+  Future<MarkReadResponseDto> markAsUnread(String id) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/notices/$id/unread',
+    );
     return MarkReadResponseDto.fromJson(response.data!);
   }
 

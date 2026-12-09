@@ -8,16 +8,12 @@ part of 'dio_client.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Provides the application-wide [Dio] HTTP client instance.
 
 @ProviderFor(dioClient)
 final dioClientProvider = DioClientProvider._();
 
-/// Provides the application-wide [Dio] HTTP client instance.
-
 final class DioClientProvider extends $FunctionalProvider<Dio, Dio, Dio>
     with $Provider<Dio> {
-  /// Provides the application-wide [Dio] HTTP client instance.
   DioClientProvider._()
     : super(
         from: null,

@@ -12,21 +12,35 @@ typedef NoticeAssetLoader = Future<String> Function();
 class MockNoticeAdapter implements HttpClientAdapter {
   MockNoticeAdapter({
     NoticeAssetLoader? assetLoader,
-    this.responseDelay = const Duration(milliseconds: 500),
+    this.responseDelay = const Duration(seconds: 5),
+    Duration? saveDelay,
     DateTime Function()? clock,
   }) : _assetLoader =
            assetLoader ?? (() => rootBundle.loadString(defaultAssetPath)),
+       _saveDelay =
+           saveDelay ??
+           (responseDelay == Duration.zero
+               ? Duration.zero
+               : const Duration(milliseconds: 500)),
        _clock = clock ?? DateTime.now;
 
   static const String defaultAssetPath = 'assets/mock/notices.json';
 
   final NoticeAssetLoader _assetLoader;
   final Duration responseDelay;
+  final Duration _saveDelay;
   final DateTime Function() _clock;
 
   List<Map<String, dynamic>>? _notices;
   bool _failNextLoad = false;
   bool _failNextSave = false;
+  bool _emptyNextLoad = false;
+
+  /// Makes the next `GET /notices` answer `200` with an empty list once, to
+  /// demonstrate the empty state without editing the JSON asset.
+  void scheduleNextEmptyLoad() {
+    _emptyNextLoad = true;
+  }
 
   /// Schedules a one-shot failure on the next `GET /notices` request.
   void scheduleNextLoadFailure() {
@@ -56,12 +70,12 @@ class MockNoticeAdapter implements HttpClientAdapter {
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
   ) async {
-    if (responseDelay > Duration.zero) {
-      await Future<void>.delayed(responseDelay);
-    }
-
     final method = options.method.toUpperCase();
     final path = options.path;
+    final delay = method == 'GET' ? responseDelay : _saveDelay;
+    if (delay > Duration.zero) {
+      await Future<void>.delayed(delay);
+    }
 
     if (method == 'GET' && path == '/notices') {
       return _handleGetNotices(options.queryParameters);
@@ -71,14 +85,15 @@ class MockNoticeAdapter implements HttpClientAdapter {
       return _handleReadAll();
     }
 
-    if (method == 'POST' &&
-        path.startsWith('/notices/') &&
-        path.endsWith('/read')) {
+    if (method == 'POST') {
       final segments = Uri.parse(path).pathSegments;
-      if (segments.length == 3 &&
-          segments[0] == 'notices' &&
-          segments[2] == 'read') {
-        return _handleMarkAsRead(segments[1]);
+      if (segments.length == 3 && segments[0] == 'notices') {
+        switch (segments[2]) {
+          case 'read':
+            return _handleSetReadState(segments[1], isRead: true);
+          case 'unread':
+            return _handleSetReadState(segments[1], isRead: false);
+        }
       }
     }
 
@@ -93,6 +108,14 @@ class MockNoticeAdapter implements HttpClientAdapter {
       return _jsonResponse(503, {'error': 'Simulated load failure'});
     }
 
+    if (_emptyNextLoad) {
+      _emptyNextLoad = false;
+      return _jsonResponse(200, {
+        'server_time': _clock().toUtc().toIso8601String(),
+        'notices': const <Object>[],
+      });
+    }
+
     final notices = await _ensureLoaded();
     final filterUnread = queryParameters['filter'] == 'unread';
     final filtered = filterUnread
@@ -105,7 +128,10 @@ class MockNoticeAdapter implements HttpClientAdapter {
     });
   }
 
-  Future<ResponseBody> _handleMarkAsRead(String id) async {
+  Future<ResponseBody> _handleSetReadState(
+    String id, {
+    required bool isRead,
+  }) async {
     if (_failNextSave) {
       _failNextSave = false;
       return _jsonResponse(503, {'error': 'Simulated save failure'});
@@ -117,8 +143,8 @@ class MockNoticeAdapter implements HttpClientAdapter {
       return _jsonResponse(404, {'error': 'Notice not found: $id'});
     }
 
-    notices[index]['is_read'] = true;
-    return _jsonResponse(200, {'id': id, 'is_read': true});
+    notices[index]['is_read'] = isRead;
+    return _jsonResponse(200, {'id': id, 'is_read': isRead});
   }
 
   Future<ResponseBody> _handleReadAll() async {
@@ -146,7 +172,9 @@ class MockNoticeAdapter implements HttpClientAdapter {
 
     final raw = await _assetLoader();
     final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    final list = (decoded['notices'] as List<dynamic>)
+    // A missing/null `notices` key (e.g. the response commented out while
+    // testing the empty state) is treated as an empty list.
+    final list = ((decoded['notices'] as List<dynamic>?) ?? const [])
         .cast<Map<String, dynamic>>()
         .map((item) => Map<String, dynamic>.from(item))
         .toList();

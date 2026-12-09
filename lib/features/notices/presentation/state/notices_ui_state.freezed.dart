@@ -101,11 +101,12 @@ extension NoticeMutationFailurePatterns on NoticeMutationFailure {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( MarkAsReadMutationFailure value)?  markAsRead,TResult Function( MarkAllAsReadMutationFailure value)?  markAllAsRead,TResult Function( RefreshMutationFailure value)?  refresh,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( MarkAsReadMutationFailure value)?  markAsRead,TResult Function( MarkAsUnreadMutationFailure value)?  markAsUnread,TResult Function( MarkAllAsReadMutationFailure value)?  markAllAsRead,TResult Function( RefreshMutationFailure value)?  refresh,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case MarkAsReadMutationFailure() when markAsRead != null:
-return markAsRead(_that);case MarkAllAsReadMutationFailure() when markAllAsRead != null:
+return markAsRead(_that);case MarkAsUnreadMutationFailure() when markAsUnread != null:
+return markAsUnread(_that);case MarkAllAsReadMutationFailure() when markAllAsRead != null:
 return markAllAsRead(_that);case RefreshMutationFailure() when refresh != null:
 return refresh(_that);case _:
   return orElse();
@@ -125,11 +126,12 @@ return refresh(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( MarkAsReadMutationFailure value)  markAsRead,required TResult Function( MarkAllAsReadMutationFailure value)  markAllAsRead,required TResult Function( RefreshMutationFailure value)  refresh,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( MarkAsReadMutationFailure value)  markAsRead,required TResult Function( MarkAsUnreadMutationFailure value)  markAsUnread,required TResult Function( MarkAllAsReadMutationFailure value)  markAllAsRead,required TResult Function( RefreshMutationFailure value)  refresh,}){
 final _that = this;
 switch (_that) {
 case MarkAsReadMutationFailure():
-return markAsRead(_that);case MarkAllAsReadMutationFailure():
+return markAsRead(_that);case MarkAsUnreadMutationFailure():
+return markAsUnread(_that);case MarkAllAsReadMutationFailure():
 return markAllAsRead(_that);case RefreshMutationFailure():
 return refresh(_that);}
 }
@@ -145,11 +147,12 @@ return refresh(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( MarkAsReadMutationFailure value)?  markAsRead,TResult? Function( MarkAllAsReadMutationFailure value)?  markAllAsRead,TResult? Function( RefreshMutationFailure value)?  refresh,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( MarkAsReadMutationFailure value)?  markAsRead,TResult? Function( MarkAsUnreadMutationFailure value)?  markAsUnread,TResult? Function( MarkAllAsReadMutationFailure value)?  markAllAsRead,TResult? Function( RefreshMutationFailure value)?  refresh,}){
 final _that = this;
 switch (_that) {
 case MarkAsReadMutationFailure() when markAsRead != null:
-return markAsRead(_that);case MarkAllAsReadMutationFailure() when markAllAsRead != null:
+return markAsRead(_that);case MarkAsUnreadMutationFailure() when markAsUnread != null:
+return markAsUnread(_that);case MarkAllAsReadMutationFailure() when markAllAsRead != null:
 return markAllAsRead(_that);case RefreshMutationFailure() when refresh != null:
 return refresh(_that);case _:
   return null;
@@ -168,10 +171,11 @@ return refresh(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String noticeId,  NoticeFailure failure)?  markAsRead,TResult Function( NoticeFailure failure)?  markAllAsRead,TResult Function( NoticeFailure failure)?  refresh,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String noticeId,  NoticeFailure failure)?  markAsRead,TResult Function( String noticeId,  NoticeFailure failure)?  markAsUnread,TResult Function( NoticeFailure failure)?  markAllAsRead,TResult Function( NoticeFailure failure)?  refresh,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case MarkAsReadMutationFailure() when markAsRead != null:
-return markAsRead(_that.noticeId,_that.failure);case MarkAllAsReadMutationFailure() when markAllAsRead != null:
+return markAsRead(_that.noticeId,_that.failure);case MarkAsUnreadMutationFailure() when markAsUnread != null:
+return markAsUnread(_that.noticeId,_that.failure);case MarkAllAsReadMutationFailure() when markAllAsRead != null:
 return markAllAsRead(_that.failure);case RefreshMutationFailure() when refresh != null:
 return refresh(_that.failure);case _:
   return orElse();
@@ -191,10 +195,11 @@ return refresh(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String noticeId,  NoticeFailure failure)  markAsRead,required TResult Function( NoticeFailure failure)  markAllAsRead,required TResult Function( NoticeFailure failure)  refresh,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String noticeId,  NoticeFailure failure)  markAsRead,required TResult Function( String noticeId,  NoticeFailure failure)  markAsUnread,required TResult Function( NoticeFailure failure)  markAllAsRead,required TResult Function( NoticeFailure failure)  refresh,}) {final _that = this;
 switch (_that) {
 case MarkAsReadMutationFailure():
-return markAsRead(_that.noticeId,_that.failure);case MarkAllAsReadMutationFailure():
+return markAsRead(_that.noticeId,_that.failure);case MarkAsUnreadMutationFailure():
+return markAsUnread(_that.noticeId,_that.failure);case MarkAllAsReadMutationFailure():
 return markAllAsRead(_that.failure);case RefreshMutationFailure():
 return refresh(_that.failure);}
 }
@@ -210,10 +215,11 @@ return refresh(_that.failure);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String noticeId,  NoticeFailure failure)?  markAsRead,TResult? Function( NoticeFailure failure)?  markAllAsRead,TResult? Function( NoticeFailure failure)?  refresh,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String noticeId,  NoticeFailure failure)?  markAsRead,TResult? Function( String noticeId,  NoticeFailure failure)?  markAsUnread,TResult? Function( NoticeFailure failure)?  markAllAsRead,TResult? Function( NoticeFailure failure)?  refresh,}) {final _that = this;
 switch (_that) {
 case MarkAsReadMutationFailure() when markAsRead != null:
-return markAsRead(_that.noticeId,_that.failure);case MarkAllAsReadMutationFailure() when markAllAsRead != null:
+return markAsRead(_that.noticeId,_that.failure);case MarkAsUnreadMutationFailure() when markAsUnread != null:
+return markAsUnread(_that.noticeId,_that.failure);case MarkAllAsReadMutationFailure() when markAllAsRead != null:
 return markAllAsRead(_that.failure);case RefreshMutationFailure() when refresh != null:
 return refresh(_that.failure);case _:
   return null;
@@ -284,6 +290,85 @@ class _$MarkAsReadMutationFailureCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? noticeId = null,Object? failure = null,}) {
   return _then(MarkAsReadMutationFailure(
+noticeId: null == noticeId ? _self.noticeId : noticeId // ignore: cast_nullable_to_non_nullable
+as String,failure: null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as NoticeFailure,
+  ));
+}
+
+/// Create a copy of NoticeMutationFailure
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NoticeFailureCopyWith<$Res> get failure {
+  
+  return $NoticeFailureCopyWith<$Res>(_self.failure, (value) {
+    return _then(_self.copyWith(failure: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class MarkAsUnreadMutationFailure implements NoticeMutationFailure {
+  const MarkAsUnreadMutationFailure({required this.noticeId, required this.failure});
+  
+
+ final  String noticeId;
+@override final  NoticeFailure failure;
+
+/// Create a copy of NoticeMutationFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MarkAsUnreadMutationFailureCopyWith<MarkAsUnreadMutationFailure> get copyWith => _$MarkAsUnreadMutationFailureCopyWithImpl<MarkAsUnreadMutationFailure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MarkAsUnreadMutationFailure&&(identical(other.noticeId, noticeId) || other.noticeId == noticeId)&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,noticeId,failure);
+}
+
+@override
+String toString() {
+    return 'NoticeMutationFailure.markAsUnread(noticeId: $noticeId, failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MarkAsUnreadMutationFailureCopyWith<$Res> implements $NoticeMutationFailureCopyWith<$Res> {
+  factory $MarkAsUnreadMutationFailureCopyWith(MarkAsUnreadMutationFailure value, $Res Function(MarkAsUnreadMutationFailure) _then) = _$MarkAsUnreadMutationFailureCopyWithImpl;
+@override @useResult
+$Res call({
+ String noticeId, NoticeFailure failure
+});
+
+
+@override $NoticeFailureCopyWith<$Res> get failure;
+
+}
+/// @nodoc
+class _$MarkAsUnreadMutationFailureCopyWithImpl<$Res>
+    implements $MarkAsUnreadMutationFailureCopyWith<$Res> {
+  _$MarkAsUnreadMutationFailureCopyWithImpl(this._self, this._then);
+
+  final MarkAsUnreadMutationFailure _self;
+  final $Res Function(MarkAsUnreadMutationFailure) _then;
+
+/// Create a copy of NoticeMutationFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? noticeId = null,Object? failure = null,}) {
+  return _then(MarkAsUnreadMutationFailure(
 noticeId: null == noticeId ? _self.noticeId : noticeId // ignore: cast_nullable_to_non_nullable
 as String,failure: null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as NoticeFailure,
